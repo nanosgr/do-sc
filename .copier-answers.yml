@@ -11,7 +11,7 @@ domains_prod:
 domains_test: {}
 gitlab_url: ""
 odoo_dbfilter: ^prod
-odoo_initial_lang: ar_AR
+odoo_initial_lang: es_AR
 odoo_listdb: false
 odoo_listdb_staging: true
 odoo_oci_image: ""

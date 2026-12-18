@@ -11,7 +11,7 @@ services:
     environment:
       DB_FILTER: "^prod"
       DOODBA_ENVIRONMENT: "${DOODBA_ENVIRONMENT-prod}"
-      INITIAL_LANG: "ar_AR"
+      INITIAL_LANG: "es_AR"
       LIST_DB: "false"
       ODOO_BUS_PUBLIC_SAMESITE_WS: 1
       PGHOST: sc-odoo-19-0-prod-db
