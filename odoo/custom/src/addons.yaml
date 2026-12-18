@@ -66,9 +66,6 @@ nanosgr:
   - "*"
 l10n_ar_afipws_constancia:
   - l10n_ar_afipws_constancia
-payroll_ng_formula:
-  - payroll_ng_formula
-  - payroll_rule_tag
 account_usability_es:
   - account_usability_es
 # Vista Gantt: motor de Kalvyai (licencia propietaria, repo privado) y
