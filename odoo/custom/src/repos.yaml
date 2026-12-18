@@ -1,0 +1,252 @@
+# See https://github.com/Tecnativa/doodba#optodoocustomsrcreposyaml
+./odoo:
+  defaults:
+    # Shallow repositories ($DEPTH_DEFAULT=1) are faster & thinner
+    # You may need a bigger depth when merging PRs (use $DEPTH_MERGE
+    # for a sane value of 100 commits)
+    depth: $DEPTH_DEFAULT
+  remotes:
+    ocb: https://github.com/OCA/OCB.git
+    odoo: https://github.com/odoo/odoo.git
+    openupgrade: https://github.com/OCA/OpenUpgrade.git
+  target: odoo $ODOO_VERSION
+  merges:
+    - odoo $ODOO_VERSION
+    # Example of a merge of the PR with the number <PR>
+    # - oca refs/pull/<PR>/head
+
+./openupgrade:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    openupgrade: https://github.com/OCA/OpenUpgrade.git
+  target: openupgrade $ODOO_VERSION
+  merges:
+    - openupgrade $ODOO_VERSION
+
+./spreadsheet:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    spreadsheet: https://github.com/OCA/spreadsheet.git
+  target: spreadsheet $ODOO_VERSION
+  merges:
+    - spreadsheet $ODOO_VERSION
+
+./web:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    web: https://github.com/OCA/web.git
+  target: web $ODOO_VERSION
+  merges:
+    - web $ODOO_VERSION
+
+./server-ux:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    server-ux: https://github.com/OCA/server-ux.git
+  target: server-ux $ODOO_VERSION
+  merges:
+    - server-ux $ODOO_VERSION
+
+./server-auth:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    server-auth: https://github.com/OCA/server-auth.git
+  target: server-auth $ODOO_VERSION
+  merges:
+    - server-auth $ODOO_VERSION
+
+./server-backend:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    server-backend: https://github.com/OCA/server-backend.git
+  target: server-backend $ODOO_VERSION
+  merges:
+    - server-backend $ODOO_VERSION
+
+./server-brand:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    server-brand: https://github.com/OCA/server-brand.git
+  target: server-brand $ODOO_VERSION
+  merges:
+    - server-brand $ODOO_VERSION
+
+./server-tools:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    server-tools: https://github.com/OCA/server-tools.git
+  target: server-tools $ODOO_VERSION
+  merges:
+    - server-tools $ODOO_VERSION
+
+./account-financial-tools:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    account-financial-tools: https://github.com/OCA/account-financial-tools.git
+  target: account-financial-tools $ODOO_VERSION
+  merges:
+    - account-financial-tools $ODOO_VERSION
+
+./account-reconcile:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    account-reconcile: https://github.com/OCA/account-reconcile.git
+  target: account-reconcile $ODOO_VERSION
+  merges:
+    - account-reconcile $ODOO_VERSION
+
+./bank-statement-import:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    bank-statement-import: https://github.com/OCA/bank-statement-import.git
+  target: bank-statement-import $ODOO_VERSION
+  merges:
+    - bank-statement-import $ODOO_VERSION
+
+./bank-payment:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    bank-payment: https://github.com/OCA/bank-payment.git
+  target: bank-payment $ODOO_VERSION
+  merges:
+    - bank-payment $ODOO_VERSION
+
+./reporting-engine:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    reporting-engine: https://github.com/OCA/reporting-engine.git
+  target: reporting-engine $ODOO_VERSION
+  merges:
+    - reporting-engine $ODOO_VERSION
+
+./account-financial-reporting:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    account-financial-reporting: https://github.com/OCA/account-financial-reporting.git
+  target: account-financial-reporting $ODOO_VERSION
+  merges:
+    - account-financial-reporting $ODOO_VERSION
+
+./queue:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    queue: https://github.com/OCA/queue.git
+  target: queue $ODOO_VERSION
+  merges:
+    - queue $ODOO_VERSION
+
+./helpdesk:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    helpdesk: https://github.com/OCA/helpdesk.git
+  target: helpdesk $ODOO_VERSION
+  merges:
+    - helpdesk $ODOO_VERSION
+
+# En 19.0 OCA ya incluye tms_sale, tms_purchase, tms_expense, tms_account,
+# tms_product y tms_document: no hace falta el backport nanosgr/tms de 18.0
+./stock-logistics-transport:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    stock-logistics-transport: https://github.com/OCA/stock-logistics-transport.git
+  target: stock-logistics-transport $ODOO_VERSION
+  merges:
+    - stock-logistics-transport $ODOO_VERSION
+
+./payroll:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    payroll: https://github.com/OCA/payroll.git
+  target: payroll $ODOO_VERSION
+  merges:
+    - payroll $ODOO_VERSION
+
+./ingadhoc-odoo-argentina-ce:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    ingadhoc: https://github.com/ingadhoc/odoo-argentina-ce.git
+  target: ingadhoc $ODOO_VERSION
+  merges:
+    - ingadhoc $ODOO_VERSION
+# Repos propios de Vikingo Software (nanosgr).
+# PENDIENTE: comentados hasta que exista la rama 19.0 en GitHub (port en
+# curso, fase 2). git-aggregate falla si la rama no existe.
+
+# Web responsive de Vikingo Software
+./nanosgr:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/vikingo_web_responsive.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION
+# Consulta de padrón con ws_sr_constancia_inscripcion (l10n_ar_fiscal_ws 19.0
+# sigue usando el deprecado ws_sr_padron_a5)
+./l10n_ar_afipws_constancia:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/l10n_ar_afipws_constancia.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION
+
+# Liquidación de sueldos con el motor de fórmulas NG (ng_motor, ver pip.txt).
+# Incluirá el port de payroll_rule_tag, que OCA no tiene en 19.0
+./payroll_ng_formula:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/payroll_ng_formula.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION
+
+# Traduce al español el renombre Facturación -> Contabilidad de account_usability
+./account_usability_es:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/account_usability_es.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION
+
+# Vista Gantt (Kalvyai) y su integración con Proyecto
+./ki_gantt_view:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/ki_gantt_view.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION
+
+./project_ki_gantt:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    nanosgr: https://github.com/nanosgr/project_ki_gantt.git
+  target: nanosgr $ODOO_VERSION
+  merges:
+    - nanosgr $ODOO_VERSION

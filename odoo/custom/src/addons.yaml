@@ -1,0 +1,79 @@
+# Módulos equivalentes a los del proyecto do-vks (Odoo 18.0), adaptados a 19.0.
+# Cetmix Tower se excluye a propósito.
+openupgrade:
+  - "*"
+spreadsheet:
+  - "*"
+web:
+  - "*"
+server-ux:
+  - "*"
+server-brand:
+  - "*"
+server-auth:
+  - "*"
+server-backend:
+  - "*"
+server-tools:
+  - "*"
+bank-payment:
+  - "*"
+account-financial-tools:
+  - "*"
+# account_reconcile_model_oca no existe en 19.0
+account-reconcile:
+  - account_statement_base
+  - account_reconcile_oca
+# account_statement_import_sheet_file depende de account_statement_import_file y
+# este de account_statement_import_base; se listan para que Doodba los enlace
+bank-statement-import:
+  - account_statement_import_base
+  - account_statement_import_file
+  - account_statement_import_sheet_file
+reporting-engine:
+  - "*"
+account-financial-reporting:
+  - "*"
+queue:
+  - "*"
+helpdesk:
+  - "*"
+# No existen en 19.0: shipment_advice, shipment_advice_planner,
+# stock_location_address, stock_location_address_purchase y tms_account_asset.
+# Los submódulos tms_* que en 18.0 venían de nanosgr/tms ahora están en OCA.
+stock-logistics-transport:
+  - stock_depot
+  - stock_dock
+  - tms
+  - tms_account
+  - tms_document
+  - tms_expense
+  - tms_product
+  - tms_purchase
+  - tms_sale
+# payroll_rule_tag no existe en 19.0: se porta dentro de payroll_ng_formula
+payroll:
+  - payroll
+# En 19.0 l10n_ar_afipws* pasó a llamarse l10n_ar_fiscal_ws* (ya no usa pyafipws).
+# Quedan afuera l10n_ar_fiscal_ws_payment_pro (depende de account_payment_pro) y
+# l10n_ar_fiscal_ws_background_post (depende de account_background_post), que
+# son de repos de ingadhoc que no están agregados.
+ingadhoc-odoo-argentina-ce:
+  - l10n_ar_fiscal_ws
+  - l10n_ar_fiscal_ws_reports
+# PENDIENTE (fase 2): habilitar cuando exista la rama 19.0 en nanosgr
+nanosgr:
+  - "*"
+l10n_ar_afipws_constancia:
+  - l10n_ar_afipws_constancia
+payroll_ng_formula:
+  - payroll_ng_formula
+  - payroll_rule_tag
+account_usability_es:
+  - account_usability_es
+# Vista Gantt: motor de Kalvyai (licencia propietaria, repo privado) y
+# su integración con Proyecto
+ki_gantt_view:
+  - ki_gantt_view
+project_ki_gantt:
+  - project_ki_gantt
