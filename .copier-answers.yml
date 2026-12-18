@@ -7,11 +7,11 @@ compose_version: v2+
 domains_migration: {}
 domains_prod:
   - hosts:
-      - gestion.soluciones-constructivas.com/
+      - gestion.soluciones-constructivas.com
 domains_test: {}
 gitlab_url: ""
 odoo_dbfilter: ^prod
-odoo_initial_lang: ar_419
+odoo_initial_lang: ar_AR
 odoo_listdb: false
 odoo_listdb_staging: true
 odoo_oci_image: ""
