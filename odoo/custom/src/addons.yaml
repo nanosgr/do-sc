@@ -74,3 +74,47 @@ ki_gantt_view:
   - ki_gantt_view
 project_ki_gantt:
   - project_ki_gantt
+# Relevamiento de procedimientos SC (CRM, Proyecto, Inventario-Compras)
+# Reemplazo de Aprobaciones (Enterprise) y doble validación de compras
+purchase-workflow:
+  - purchase_request
+  - purchase_order_approved
+  - purchase_tag
+crm:
+  - crm_lost_reason_required
+  - crm_won_restrict_per_stage
+  - crm_location
+# Dependencia de crm_location
+partner-contact:
+  - base_location
+# sale_quotation_number: numeración COT separada del pedido
+sale-workflow:
+  - sale_quotation_number
+  - sale_cancel_reason
+  - sale_order_type
+project:
+  - project_sequence
+  - project_stage_extra_info
+  - project_task_default_stage
+  - project_timeline
+  - project_forecast_line
+  - project_task_stage_mgmt
+stock-logistics-workflow:
+  - stock_picking_purchase_order_link
+  - stock_picking_origin_reference
+  - stock_no_negative
+account-analytic:
+  - purchase_analytic
+  - stock_analytic
+  - stock_picking_analytic
+# base_maintenance es dependencia de los otros dos
+maintenance:
+  - base_maintenance
+  - maintenance_project
+  - maintenance_equipment_status
+# Reemplazo de Documents (Enterprise)
+dms:
+  - dms
+timesheet:
+  - hr_timesheet_task_required
+  - hr_timesheet_time_control

@@ -239,3 +239,93 @@
   target: nanosgr $ODOO_VERSION
   merges:
     - nanosgr $ODOO_VERSION
+
+./purchase-workflow:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    purchase-workflow: https://github.com/OCA/purchase-workflow.git
+  target: purchase-workflow $ODOO_VERSION
+  merges:
+    - purchase-workflow $ODOO_VERSION
+
+./crm:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    crm: https://github.com/OCA/crm.git
+  target: crm $ODOO_VERSION
+  merges:
+    - crm $ODOO_VERSION
+
+./sale-workflow:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    sale-workflow: https://github.com/OCA/sale-workflow.git
+  target: sale-workflow $ODOO_VERSION
+  merges:
+    - sale-workflow $ODOO_VERSION
+
+./project:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    project: https://github.com/OCA/project.git
+  target: project $ODOO_VERSION
+  merges:
+    - project $ODOO_VERSION
+
+./stock-logistics-workflow:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    stock-logistics-workflow: https://github.com/OCA/stock-logistics-workflow.git
+  target: stock-logistics-workflow $ODOO_VERSION
+  merges:
+    - stock-logistics-workflow $ODOO_VERSION
+
+./account-analytic:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    account-analytic: https://github.com/OCA/account-analytic.git
+  target: account-analytic $ODOO_VERSION
+  merges:
+    - account-analytic $ODOO_VERSION
+
+./maintenance:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    maintenance: https://github.com/OCA/maintenance.git
+  target: maintenance $ODOO_VERSION
+  merges:
+    - maintenance $ODOO_VERSION
+
+./dms:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    dms: https://github.com/OCA/dms.git
+  target: dms $ODOO_VERSION
+  merges:
+    - dms $ODOO_VERSION
+
+./timesheet:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    timesheet: https://github.com/OCA/timesheet.git
+  target: timesheet $ODOO_VERSION
+  merges:
+    - timesheet $ODOO_VERSION
+
+./partner-contact:
+  defaults:
+    depth: $DEPTH_DEFAULT
+  remotes:
+    partner-contact: https://github.com/OCA/partner-contact.git
+  target: partner-contact $ODOO_VERSION
+  merges:
+    - partner-contact $ODOO_VERSION
