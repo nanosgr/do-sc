@@ -7,7 +7,7 @@ compose_version: v2+
 domains_migration: {}
 domains_prod:
   - hosts:
-      - gestion.soluciones-constructivas.com
+      - gestion.solucionesconstructivas.cloud
 domains_test: {}
 gitlab_url: ""
 odoo_dbfilter: ^prod

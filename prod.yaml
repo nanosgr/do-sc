@@ -4,7 +4,7 @@ services:
       file: common.yaml
       service: odoo
     restart: unless-stopped
-    hostname: "gestion.soluciones-constructivas.com"
+    hostname: "gestion.solucionesconstructivas.cloud"
     env_file:
       - .docker/odoo.env
       - .docker/db-access.env
@@ -21,14 +21,14 @@ services:
       default:
       inverseproxy_shared:
     labels:
-      doodba.domain.main: "gestion.soluciones-constructivas.com"
+      doodba.domain.main: "gestion.solucionesconstructivas.cloud"
       traefik.enable: "true"
-      traefik.domain: "gestion.soluciones-constructivas.com"
+      traefik.domain: "gestion.solucionesconstructivas.cloud"
       traefik.forbiddenCrawlers-0.frontend.headers.customResponseHeaders:
         "X-Robots-Tag:noindex, nofollow"
-      traefik.forbiddenCrawlers-0.frontend.rule: Host(`gestion.soluciones-constructivas.com`);Path:/web,/web/{anything:.*},/website/info,/website/info/{anything:.*}
-      traefik.main-0.frontend.rule: Host(`gestion.soluciones-constructivas.com`)
-      traefik.longpolling-0.frontend.rule: Host(`gestion.soluciones-constructivas.com`);Path:/websocket,/websocket/{anything:.*}
+      traefik.forbiddenCrawlers-0.frontend.rule: Host(`gestion.solucionesconstructivas.cloud`);Path:/web,/web/{anything:.*},/website/info,/website/info/{anything:.*}
+      traefik.main-0.frontend.rule: Host(`gestion.solucionesconstructivas.cloud`)
+      traefik.longpolling-0.frontend.rule: Host(`gestion.solucionesconstructivas.cloud`);Path:/websocket,/websocket/{anything:.*}
       traefik.longpolling-0.port: 8072
       traefik.http.middlewares.sc-odoo-19-0-prod-buffering.buffering.retryExpression:
         IsNetworkError() && Attempts() < 5
@@ -41,13 +41,13 @@ services:
       traefik.http.middlewares.sc-odoo-19-0-prod-override-ws-headers.headers.customRequestHeaders.X-Forwarded-Proto: "https"
       traefik.http.services.sc-odoo-19-0-prod-main.loadbalancer.server.port: 8069
       traefik.http.services.sc-odoo-19-0-prod-longpolling.loadbalancer.server.port: 8072
-      traefik.http.routers.sc-odoo-19-0-prod-main-0.rule: Host(`gestion.soluciones-constructivas.com`)
+      traefik.http.routers.sc-odoo-19-0-prod-main-0.rule: Host(`gestion.solucionesconstructivas.cloud`)
       traefik.http.routers.sc-odoo-19-0-prod-main-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-main-0.middlewares:
         sc-odoo-19-0-prod-addSTS, sc-odoo-19-0-prod-buffering,
         sc-odoo-19-0-prod-compress, sc-odoo-19-0-prod-forceSecure
       traefik.http.routers.sc-odoo-19-0-prod-main-0.priority: 1
-      traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.rule: Host(`gestion.soluciones-constructivas.com`)
+      traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.rule: Host(`gestion.solucionesconstructivas.cloud`)
       traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.middlewares:
         sc-odoo-19-0-prod-addSTS, sc-odoo-19-0-prod-buffering,
@@ -56,14 +56,14 @@ services:
       traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.tls: "true"
       traefik.http.routers.sc-odoo-19-0-prod-main-secure-0.tls.certResolver: letsencrypt
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && Path(`/websocket`)
+        Host(`gestion.solucionesconstructivas.cloud`) && Path(`/websocket`)
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-0.service: sc-odoo-19-0-prod-longpolling
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-0.middlewares:
         sc-odoo-19-0-prod-addSTS, sc-odoo-19-0-prod-forceSecure,
         sc-odoo-19-0-prod-override-ws-headers
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-0.priority: 20
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-secure-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && Path(`/websocket`)
+        Host(`gestion.solucionesconstructivas.cloud`) && Path(`/websocket`)
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-secure-0.service: sc-odoo-19-0-prod-longpolling
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-secure-0.middlewares:
         sc-odoo-19-0-prod-addSTS, sc-odoo-19-0-prod-forceSecure,
@@ -72,7 +72,7 @@ services:
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-secure-0.tls: "true"
       traefik.http.routers.sc-odoo-19-0-prod-longpolling-secure-0.tls.certResolver: letsencrypt
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && (PathPrefix(`/web/`,
+        Host(`gestion.solucionesconstructivas.cloud`) && (PathPrefix(`/web/`,
         `/website/info/`) || Path(`/web`, `/website/info`))
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-0.middlewares:
@@ -81,7 +81,7 @@ services:
         sc-odoo-19-0-prod-forceSecure
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-0.priority: 10
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-secure-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && (PathPrefix(`/web/`,
+        Host(`gestion.solucionesconstructivas.cloud`) && (PathPrefix(`/web/`,
         `/website/info/`) || Path(`/web`, `/website/info`))
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-secure-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-secure-0.middlewares:
@@ -92,7 +92,7 @@ services:
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-secure-0.tls: "true"
       traefik.http.routers.sc-odoo-19-0-prod-forbiddenCrawlers-secure-0.tls.certResolver: letsencrypt
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && (PathPrefix(`/web/image/`) ||
+        Host(`gestion.solucionesconstructivas.cloud`) && (PathPrefix(`/web/image/`) ||
         Path(`/web/image`))
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-0.middlewares:
@@ -100,7 +100,7 @@ services:
         sc-odoo-19-0-prod-compress, sc-odoo-19-0-prod-forceSecure
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-0.priority: 100
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-secure-0.rule:
-        Host(`gestion.soluciones-constructivas.com`) && (PathPrefix(`/web/image/`) ||
+        Host(`gestion.solucionesconstructivas.cloud`) && (PathPrefix(`/web/image/`) ||
         Path(`/web/image`))
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-secure-0.service: sc-odoo-19-0-prod-main
       traefik.http.routers.sc-odoo-19-0-prod-allowedCrawlers-secure-0.middlewares:
