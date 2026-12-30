@@ -118,3 +118,9 @@ dms:
 timesheet:
   - hr_timesheet_task_required
   - hr_timesheet_time_control
+sc-addons:
+  - sc_base
+  - sc_crm
+  - sc_project
+  - sc_sale_ot
+  - sc_stock_purchase_request
