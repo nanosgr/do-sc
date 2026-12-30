@@ -3,6 +3,9 @@ services:
     extends:
       file: common.yaml
       service: odoo
+    build:
+      args:
+        AGGREGATE: "false"
     restart: unless-stopped
     hostname: "gestion.solucionesconstructivas.cloud"
     env_file:

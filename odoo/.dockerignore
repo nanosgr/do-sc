@@ -1,5 +1,4 @@
-# Ignore all src directories except private and files with a dot
-custom/src/*
-!custom/src/private
-!custom/src/*.*
+# Con AGGREGATE=false los repos se descargan antes del build y deben entrar al contexto.
+# Se excluyen los .git (tienen el token en la URL del remoto)
+custom/src/*/.git
 auto
